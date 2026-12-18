@@ -146,15 +146,16 @@
 
   function showPad(c) {
     var p = me(), col = p.cols[c], n = col.nums.length, sub;
-    if (n === 0) sub = col.circle ? 'Círculo ×2 marcado. Empezá con cualquier número del 1 al 9.' : 'Sin empezar. Con el 0 marcás el círculo de puntos dobles.';
-    else if (n < 9) sub = 'Casillero ' + (n + 1) + ' · tiene que ser ' + col.nums[n - 1] + ' o más. El 0 no se puede usar acá.';
-    else if (!col.top) sub = 'Expedición completa: con ' + col.nums[8] + ' o más marcás el artefacto final.';
+    if (n === 0) sub = col.circle ? 'Círculo ×2 marcado. Empezá con cualquier número del 1 al 10 (el 0 vale 10).' : 'Sin empezar. Con el 0 marcás el círculo de puntos dobles o lo anotás como 10.';
+    else if (n < 9) sub = 'Casillero ' + (n + 1) + ' · tiene que ser ' + col.nums[n - 1] + ' o más. El 0 solo se puede usar como 10.';
+    else if (!col.top) sub = 'Expedición completa: con ' + col.nums[8] + ' o más (el 0 vale 10) marcás el artefacto final.';
     else sub = 'Expedición completa: no admite más anotaciones.';
     var h = '<h2><span style="color:rgb(var(--c))">' + COLS[c].sym + '</span> Expedición ' + COLS[c].name.toLowerCase() + '</h2><p>' + sub + '</p><div class="pad">';
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(function (d) {
+    // El dado 0 aparece dos veces: como 10 y como círculo ×2.
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0].forEach(function (d) {
       var o = L.dieOption(p, c, d);
-      var small = d === 0 ? '✕ doble' : '';
-      h += '<button data-die="' + d + '" data-c="' + c + '"' + (o.ok ? '' : ' disabled') + '>' + d + (small ? '<small>' + small + '</small>' : '') + '</button>';
+      var label = d === 0 ? '0<small>✕ doble</small>' : d === 10 ? '10<small>dado 0</small>' : d;
+      h += '<button data-die="' + d + '" data-c="' + c + '"' + (d === 0 ? ' class="wide"' : '') + (o.ok ? '' : ' disabled') + '>' + label + '</button>';
     });
     h += '</div><div class="row"><button class="btn ghost" data-act="close">Cancelar</button></div>';
     open('pad', h, c);
@@ -194,8 +195,8 @@
 
   function showRules() {
     open('rules', '<h2>Reglas rápidas</h2><ol class="rules">' +
-      '<li>Tocá una expedición y elegí el número del dado. Se anota de abajo hacia arriba y cada número (1 a 9) tiene que ser igual o mayor que el anterior.</li>' +
-      '<li>Un 0 en una expedición sin empezar marca el círculo: esa expedición vale doble (para bien o para mal). Es el único uso del 0: si la expedición ya empezó o ya tiene el círculo, ese 0 no se puede elegir.</li>' +
+      '<li>Tocá una expedición y elegí el número del dado. Se anota de abajo hacia arriba y cada número (1 a 10) tiene que ser igual o mayor que el anterior.</li>' +
+      '<li>El 0 tiene dos usos: se puede anotar como un 10 (el número más alto) o, en una expedición sin empezar, marcar el círculo: esa expedición vale doble (para bien o para mal). Si la expedición ya empezó o ya tiene el círculo, el 0 solo sirve como 10.</li>' +
       '<li>' + ARROW + ' Aceleración: es obligatoria. Avanzás gratis un casillero en cualquier expedición repitiendo su último número (un 1 si es nueva). Se pueden encadenar. Solo se pierde si todas las expediciones están completas. Las opciones quedan marcadas en la hoja: tocá la que quieras.</li>' +
       '<li>' + ART + ' Artefacto: se tacha solo un artefacto de la columna derecha. Con los 9 casilleros llenos, otro número válido marca el artefacto final (una vez por expedición).</li>' +
       '<li>Si no podés o no querés anotar, tocá «Pasar» y se tacha un dado. Con 9 dados tachados quedás agotado: esa columna vale 0, pero seguís jugando.</li>' +

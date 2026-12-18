@@ -22,7 +22,7 @@ El resto del repo (Gradle, `MainActivity.java`) solo envuelve esos archivos en u
 
 ## Reglas implementadas (resumen)
 
-- 6 expediciones de 9 casilleros, números no decrecientes; el 0 solo marca el círculo ×2 de una expedición sin empezar.
+- 6 expediciones de 9 casilleros, números no decrecientes (1 a 10). El dado 0 tiene dos usos: marcar el círculo ×2 de una expedición sin empezar (`dieOption(p, c, 0)`) o anotarse como 10 (`dieOption(p, c, 10)`); el teclado muestra las dos opciones.
 - Casilleros especiales (`SPECIAL` en `logic.js`): artefacto (tacha uno en la columna de artefactos) y aceleración (avanza gratis repitiendo el último número; es obligatoria, sin opción de no acelerar, salvo que no haya ninguna expedición disponible). No hay diálogo: la hoja marca dónde caería cada opción y se elige tocándola; mientras tanto solo queda «Deshacer».
 - "Pasar" tacha un dado; con 9 quedás agotado (esa columna vale 0).
 - 8 puentes (6 expediciones + artefactos + dados) en el 7.º casillero: +20 solo si sos el primero.

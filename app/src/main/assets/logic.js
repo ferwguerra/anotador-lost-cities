@@ -62,10 +62,11 @@
     else if (s === 'R') p.accel = true;
   }
 
-  // Qué pasa al elegir el dado de número `d` (0..9) junto con el color de la columna `c`.
+  // Qué pasa al elegir el número `d` junto con el color de la columna `c`.
+  // El dado 0 tiene dos usos: `d === 0` marca el círculo ×2 de una expedición sin empezar,
+  // y `d === 10` lo anota como un 10 (el número más alto).
   function dieOption(p, c, d) {
     var col = p.cols[c], n = col.nums.length;
-    // El 0 solo sirve para marcar el círculo de una expedición sin empezar; nunca vale 10.
     if (d === 0) return { kind: 'circle', ok: n === 0 && !col.circle };
     if (n < 9) return { kind: 'num', value: d, row: n + 1, ok: n === 0 || d >= col.nums[n - 1] };
     return { kind: 'top', value: d, ok: !col.top && d >= col.nums[8] };
